@@ -7,3 +7,4 @@ venv/
 *.sqlite3
 instance/
 .pytest_cache/
+.DS_Store

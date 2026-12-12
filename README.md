@@ -33,8 +33,8 @@ python triage.py "Client asking for urgent delivery update for account A, due to
 
 Input: "Vendor invoice is overdue and the client is chasing delivery"
 
-Output: Category: Billing · Priority: Urgent · Next action: Chase vendor for
-invoice status, then update the client with a revised delivery date.
+Output: Category: Billing · Priority: Urgent · Next action: Check the
+invoice/payment status, then update the requester.
 
 ## Tech
 
@@ -54,3 +54,13 @@ Portfolio project by Bassam Zafar (Operations Executive, BS AI — COMSATS
 University Islamabad). This README was verified against the local project
 files (`triage.py`, `app.py`, `requirements.txt`) in October 2026.
 Contributions welcome — please open an issue for bugs or feature ideas.
+
+## Tests
+
+```bash
+python -m pytest -q
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
