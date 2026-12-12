@@ -10,9 +10,10 @@ and follow-ups that must not fall through the cracks.
 ## What it does
 
 - Classifies a task into: Client, Vendor, Delivery, Billing, or Internal
-- Scores priority: Urgent, High, Normal, or Low, from urgency words and deadlines
+- Scores priority: Urgent, High, Normal, or Low, from urgency words
+  (whole-word matching, with negation such as "not urgent" handled)
 - Suggests the next action and a short draft follow-up message
-- Serves a simple web UI (Flask) and a CSV export of triaged tasks
+- Serves a simple web UI (Flask); empty submissions are rejected with a message
 
 ## Run it
 
@@ -33,8 +34,9 @@ python triage.py "Client asking for urgent delivery update for account A, due to
 
 Input: "Vendor invoice is overdue and the client is chasing delivery"
 
-Output: Category: Billing · Priority: Urgent · Next action: Check the
-invoice/payment status, then update the requester.
+Output (one `key: value` line each): `category: Billing`,
+`priority: Urgent`, and a next action to check the invoice/payment
+status, then update the requester.
 
 ## Tech
 
@@ -52,7 +54,7 @@ so it runs offline and is easy to extend with an LLM classifier later.
 
 Portfolio project by Bassam Zafar (Operations Executive, BS AI — COMSATS
 University Islamabad). This README was verified against the local project
-files (`triage.py`, `app.py`, `requirements.txt`) in October 2026.
+files (`triage.py`, `app.py`, `requirements.txt`) in December 2026.
 Contributions welcome — please open an issue for bugs or feature ideas.
 
 ## Tests

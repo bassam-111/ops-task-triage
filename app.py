@@ -14,6 +14,7 @@ PAGE = """
   <textarea name="task" rows="4" cols="70" placeholder="Paste a task or client message here..."></textarea><br>
   <button type="submit">Triage</button>
 </form>
+{% if error %}<p><b>{{ error }}</b></p>{% endif %}
 {% if result %}
   <h2>Result</h2>
   <p><b>Category:</b> {{ result.category }} &nbsp; <b>Priority:</b> {{ result.priority }}</p>
@@ -25,10 +26,13 @@ PAGE = """
 
 @app.route("/", methods=["GET", "POST"])
 def index():
-    result = None
+    result = error = None
     if request.method == "POST":
-        result = triage(request.form.get("task", ""))
-    return render_template_string(PAGE, result=result)
+        try:
+            result = triage(request.form.get("task", ""))
+        except ValueError:
+            error = "Please paste a task or client message first."
+    return render_template_string(PAGE, result=result, error=error), (400 if error else 200)
 
 
 if __name__ == "__main__":

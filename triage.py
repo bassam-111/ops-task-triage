@@ -77,6 +77,8 @@ def _active_and_negated(text, keywords):
 
 
 def triage(text):
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("task text must not be empty")
     lower = text.lower()
     category = "Internal"
     for name, keywords in CATEGORIES.items():
@@ -117,7 +119,10 @@ def triage(text):
 
 
 if __name__ == "__main__":
-    task = " ".join(sys.argv[1:]) or "Client asking for a delivery update"
+    if not " ".join(sys.argv[1:]).strip():
+        print('Usage: python triage.py "<task or client message>"', file=sys.stderr)
+        raise SystemExit(2)
+    task = " ".join(sys.argv[1:])
     result = triage(task)
     for key, value in result.items():
         print(f"{key}: {value}")

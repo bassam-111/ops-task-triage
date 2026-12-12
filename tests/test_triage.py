@@ -39,7 +39,6 @@ def test_triage_returns_expected_follow_up_fields():
         ("Ask the supplier for a firm date", "Vendor", "Normal"),
         ("Customer wants an update on their account", "Client", "Normal"),
         ("The login page is broken, fix it today", "Internal", "High"),
-        ("", "Internal", "Normal"),
     ],
 )
 def test_triage_more_categories_and_defaults(text, category, priority):
@@ -94,3 +93,17 @@ def test_triage_negation_and_whole_word_matching(text, category, priority):
     result = triage(text)
     assert result["category"] == category
     assert result["priority"] == priority
+
+
+def test_empty_input_is_rejected():
+    import pytest
+    for bad in ("", "   ", None):
+        with pytest.raises(ValueError):
+            triage(bad)
+
+
+def test_web_empty_submission_is_400_not_a_result():
+    import app as web
+    client = web.app.test_client()
+    assert client.post("/", data={"task": "  "}).status_code == 400
+    assert client.post("/", data={"task": "urgent client invoice"}).status_code == 200
