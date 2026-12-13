@@ -1,0 +1,43 @@
+{
+  "_comment": "Triage rules. Copy this file and point OPS_TRIAGE_RULES at your copy to tune it. Keywords match whole words/phrases (plurals included, e.g. invoice/invoices, delivery/deliveries). A trailing * makes a stem: escalat* matches escalate, escalated, escalation. Category order breaks ties.",
+  "categories": {
+    "Billing": ["invoice", "payment", "pay", "paid", "billing", "bill", "refund*", "quote", "price", "pricing"],
+    "Vendor": ["vendor", "supplier", "delivery partner", "contractor"],
+    "Delivery": ["deliver*", "ship*", "dispatch*", "deadline", "launch*", "go-live", "eta"],
+    "Client": ["client", "customer", "account"],
+    "Internal": ["internal", "team", "meeting", "report", "documentation", "login", "server", "bug"]
+  },
+  "default_category": "Internal",
+  "urgent": ["urgent", "urgently", "asap", "immediately", "overdue", "chasing", "escalat*",
+             "critical", "emergency", "outage", "is down", "are down", "went down", "p1", "sev1", "sev 1"],
+  "high": ["today", "tonight", "tomorrow", "eod", "end of day", "blocked", "blocker", "delay*",
+           "missing", "error", "broken", "fail*", "late", "missed", "stuck", "high priority"],
+  "low_phrases": ["next week", "when you can", "whenever", "no rush", "no hurry", "not urgent",
+                  "nothing urgent", "non-urgent", "non urgent", "low priority"],
+  "negators": ["no", "not", "nothing", "never", "non", "without", "neither", "nor",
+               "isn't", "aren't", "isnt", "arent", "don't", "dont", "doesn't", "doesnt",
+               "won't", "wont", "can't", "cant", "cannot", "hasn't", "hasnt", "haven't",
+               "havent", "wasn't", "wasnt", "weren't", "werent"],
+  "negation_window": 4,
+  "next_actions": {
+    "Billing": "Check the invoice/payment status, then update the requester.",
+    "Vendor": "Chase the vendor for a status and a firm date, then confirm back.",
+    "Delivery": "Confirm the delivery date and blockers, then update the client.",
+    "Client": "Acknowledge, confirm the ask, and give a next-update time.",
+    "Internal": "Log it, assign an owner, and set a due date."
+  },
+  "follow_ups": {
+    "Billing": "Hi, thanks for flagging this. I'm checking the invoice and payment status with our finance team now. {priority_line}",
+    "Vendor": "Hi, thanks for the update. I'm chasing the vendor for a confirmed status and a firm date. {priority_line}",
+    "Delivery": "Hi, thanks for checking in. I'm confirming the delivery date and any blockers now. {priority_line}",
+    "Client": "Hi, thanks for reaching out. I've got your request and I'm on it. {priority_line}",
+    "Internal": "Logged for the team. Owner to be assigned and a due date set. {priority_line}"
+  },
+  "priority_lines": {
+    "Urgent": "Treating this as urgent: you'll hear from me within the hour.",
+    "High": "This is high priority: I'll update you later today.",
+    "Normal": "I'll come back to you with the next step shortly.",
+    "Low": "No rush noted: I'll pick this up in the normal queue."
+  },
+  "follow_up_suffix": "(Logged as {priority} priority, {category}{due_note}.)"
+}
