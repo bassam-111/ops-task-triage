@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block content %}
+<form method="post" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="task">Task or client message</label>
+  <textarea id="task" name="task" rows="5" placeholder="Paste a task or client message here...">{{ text }}</textarea>
+  <div class="row">
+    <label class="check"><input type="checkbox" name="save" value="1"> Save to task list</label>
+    <button type="submit">Triage</button>
+  </div>
+</form>
+{% if result %}
+<section class="card">
+  <h2>Result</h2>
+  <p>{{ badge(result.priority) }} <span class="category">{{ result.category }}</span>
+    {% if result.due_date %}<span class="due">Due {{ result.due_date }}{% if result.due_time %} {{ result.due_time }}{% endif %}</span>{% endif %}
+    {% if result.account %}<span class="account">Account: {{ result.account }}</span>{% endif %}
+  </p>
+  <p><b>Next action:</b> {{ result.next_action }}</p>
+  <p><b>Draft follow-up:</b></p>
+  <textarea readonly rows="3">{{ result.draft_follow_up }}</textarea>
+  <details>
+    <summary>Why this result?</summary>
+    <ul>{% for reason in result.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+  </details>
+  {% if saved_id %}<p class="ok">Saved as <a href="{{ url_for('task_detail', task_id=saved_id) }}">task #{{ saved_id }}</a>.</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

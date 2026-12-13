@@ -8,3 +8,4 @@ venv/
 instance/
 .pytest_cache/
 .DS_Store
+.ruff_cache/
